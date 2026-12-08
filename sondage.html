@@ -1,0 +1,84 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>SISTA · Dis-nous ce que tu en penses</title>
+<link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232E4ED8'/><path d='M16 4C16.5 13.2 18.8 15.5 28 16 18.8 16.5 16.5 18.8 16 28 15.5 18.8 13.2 16.5 4 16 13.2 15.5 15.5 13.2 16 4Z' fill='%23E63C90'/></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
+<style>
+  @font-face { font-family:'Bricolage Grotesque'; src:url('fonts/BricolageGrotesque-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'Bricolage Grotesque'; src:url('fonts/BricolageGrotesque-Bold.ttf') format('truetype'); font-weight:700; }
+  @font-face { font-family:'Bricolage Grotesque'; src:url('fonts/BricolageGrotesque-ExtraBold.ttf') format('truetype'); font-weight:800; }
+  @font-face { font-family:'Space Mono'; src:url('fonts/SpaceMono-Regular.ttf') format('truetype'); font-weight:400; }
+  @font-face { font-family:'Space Mono'; src:url('fonts/SpaceMono-Bold.ttf') format('truetype'); font-weight:700; }
+
+  :root{
+    --cobalt:#2E4ED8; --magenta:#E63C90; --periwinkle:#6154DB;
+    --blush:#FFE9F2; --lilas:#CFC9F0; --blue-powder:#9AC2E9;
+    --cream:#EFF0E6; --lime:#B5D62A; --citron:#EEF0A6; --ink:#241827;
+    --border-main:1.5px solid var(--ink);
+    --radius-card:20px; --radius-pill:999px;
+  }
+  *{box-sizing:border-box;}
+  body{ margin:0; background:var(--cream); color:var(--ink); font-family:'Hanken Grotesk',sans-serif; line-height:1.65; }
+  .wrap{ max-width:900px; margin:0 auto; padding:0 24px; }
+  header{ padding:20px 0; border-bottom:var(--border-main); background:var(--cream); }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
+  .logo-fallback{ font-family:'Bricolage Grotesque',sans-serif; font-size:24px; font-weight:800; }
+  .insta-pill{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; text-decoration:none; color:var(--ink);
+    border:var(--border-main); border-radius:var(--radius-pill); padding:7px 14px; }
+  h1{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:42px; line-height:1.08; margin:28px 0 10px; }
+  .kick{ font-family:'Space Mono',monospace; font-weight:700; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--periwinkle); }
+  .intro{ font-size:17px; max-width:640px; margin:0 0 36px; }
+  .badge{ font-family:'Space Mono',monospace; font-weight:700; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
+    border:var(--border-main); border-radius:var(--radius-pill); padding:5px 12px; display:inline-block; margin-bottom:14px; }
+  .badge-lime{ background:var(--lime); } .badge-blush{ background:var(--blush); }
+  .card{ background:white; border:var(--border-main); border-radius:var(--radius-card); box-shadow:5px 6px 0 var(--ink);
+    padding:32px; margin-bottom:48px; }
+  .card h2{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; margin:0 0 8px; }
+  .card p{ margin:0 0 20px; }
+  iframe.notion-form{ width:100%; min-height:780px; border:var(--border-main); border-radius:14px; background:var(--cream); }
+  footer{ padding:28px 0 40px; border-top:var(--border-main); margin-top:20px; }
+  footer .kick{ color:var(--ink); opacity:.7; }
+  @media (max-width:640px){ h1{ font-size:32px; } .card{ padding:20px; } }
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap header-inner">
+    <span class="logo-fallback">Sista</span>
+    <a href="https://www.instagram.com/sista.tribe/" target="_blank" rel="noopener" class="insta-pill">@sista.tribe</a>
+  </div>
+</header>
+
+<div class="wrap">
+  <span class="kick">Ton avis compte</span>
+  <h1>Les 3 prochains rendez-vous SISTA se construisent avec toi</h1>
+  <p class="intro">Deux minutes, deux sondages — choisis celui (ou ceux) qui te concernent. Les dates et les activités des prochains mois se décident avec ce que tu nous dis ici.</p>
+
+  <section id="retours" class="card">
+    <span class="badge badge-lime">Tu étais déjà là</span>
+    <h2>T'étais au Paint &amp; Wine ou au petit-déj magnets ?</h2>
+    <p>Dis-nous comment c'était vécu — ça nous aide à garder ce qui marche.</p>
+    <iframe class="notion-form" src="REMPLACER_PAR_LE_LIEN_DU_FORMULAIRE_RETOURS" loading="lazy" title="Sondage retours événements SISTA"></iframe>
+  </section>
+
+  <section id="prochains" class="card">
+    <span class="badge badge-blush">Pour la suite</span>
+    <h2>Quel jour, quel moment, quelle activité ?</h2>
+    <p>Que tu sois déjà venue ou pas encore, c'est ici que ça se décide pour les 3 prochains rendez-vous.</p>
+    <iframe class="notion-form" src="REMPLACER_PAR_LE_LIEN_DU_FORMULAIRE_PROCHAINS" loading="lazy" title="Sondage prochains rendez-vous SISTA"></iframe>
+  </section>
+</div>
+
+<footer>
+  <div class="wrap">
+    <span class="kick">SISTA · @sista.tribe · Liège · par Carole Polus</span>
+  </div>
+</footer>
+
+</body>
+</html>
