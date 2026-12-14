@@ -3,82 +3,478 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>SISTA · Dis-nous ce que tu en penses</title>
+<title>SISTA · Les prochains rendez-vous, c'est toi qui choisis</title>
+<meta name="description" content="2 minutes pour choisir le format, le jour et l'atelier des prochains rendez-vous SISTA à Liège.">
+<meta property="og:title" content="Les prochains rendez-vous SISTA, c'est toi qui choisis">
+<meta property="og:description" content="Format, jour, atelier : 2 minutes de clics pour construire les prochains rendez-vous SISTA.">
+<meta property="og:image" content="https://sistatribe.be/img/og-magnets-noel.jpg">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><rect width='32' height='32' rx='8' fill='%232E4ED8'/><path d='M16 4C16.5 13.2 18.8 15.5 28 16 18.8 16.5 16.5 18.8 16 28 15.5 18.8 13.2 16.5 4 16 13.2 15.5 15.5 13.2 16 4Z' fill='%23E63C90'/></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Hanken+Grotesk:wght@400;500;600;700&display=swap" rel="stylesheet">
 <style>
   @font-face { font-family:'Bricolage Grotesque'; src:url('fonts/BricolageGrotesque-Regular.ttf') format('truetype'); font-weight:400; }
-  @font-face { font-family:'Bricolage Grotesque'; src:url('fonts/BricolageGrotesque-Bold.ttf') format('truetype'); font-weight:700; }
+  @font-face { font-family:'Bricolage Grotesque'; src:url('fonts/BricolageGrotesque-SemiBold.ttf') format('truetype'); font-weight:600; }
   @font-face { font-family:'Bricolage Grotesque'; src:url('fonts/BricolageGrotesque-ExtraBold.ttf') format('truetype'); font-weight:800; }
-  @font-face { font-family:'Space Mono'; src:url('fonts/SpaceMono-Regular.ttf') format('truetype'); font-weight:400; }
   @font-face { font-family:'Space Mono'; src:url('fonts/SpaceMono-Bold.ttf') format('truetype'); font-weight:700; }
+  @font-face { font-family:'Gloria Hallelujah'; src:url('fonts/gloriahallelujah.ttf') format('truetype'); }
 
   :root{
     --cobalt:#2E4ED8; --magenta:#E63C90; --periwinkle:#6154DB;
     --blush:#FFE9F2; --lilas:#CFC9F0; --blue-powder:#9AC2E9;
     --cream:#EFF0E6; --lime:#B5D62A; --citron:#EEF0A6; --ink:#241827;
-    --border-main:1.5px solid var(--ink);
-    --radius-card:20px; --radius-pill:999px;
+    --border:1.5px solid var(--ink);
   }
-  *{box-sizing:border-box;}
-  body{ margin:0; background:var(--cream); color:var(--ink); font-family:'Hanken Grotesk',sans-serif; line-height:1.65; }
-  .wrap{ max-width:900px; margin:0 auto; padding:0 24px; }
-  header{ padding:20px 0; border-bottom:var(--border-main); background:var(--cream); }
-  .header-inner{ display:flex; align-items:center; justify-content:space-between; gap:16px; }
-  .logo-fallback{ font-family:'Bricolage Grotesque',sans-serif; font-size:24px; font-weight:800; }
-  .insta-pill{ font-family:'Space Mono',monospace; font-size:12px; font-weight:700; text-decoration:none; color:var(--ink);
-    border:var(--border-main); border-radius:var(--radius-pill); padding:7px 14px; }
-  h1{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:42px; line-height:1.08; margin:28px 0 10px; }
+  *{ box-sizing:border-box; }
+  html,body{ margin:0; }
+  body{ background:var(--cream); color:var(--ink); font-family:'Hanken Grotesk',sans-serif; line-height:1.55; min-height:100vh; }
+  .wrap{ max-width:680px; margin:0 auto; padding:0 20px; }
+
+  header{ border-bottom:var(--border); }
+  .header-inner{ display:flex; align-items:center; justify-content:space-between; padding:16px 0; }
+  .logo{ height:40px; width:92px; overflow:hidden; display:flex; align-items:center; text-decoration:none; color:var(--ink); }
+  .logo img{ height:136px; width:auto; max-width:none; display:block; margin:-8px 0 0 -22px; }
+  .logo-fallback{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:24px; }
+  .pill-link{ font-family:'Space Mono',monospace; font-weight:700; font-size:12px; text-decoration:none; color:var(--ink);
+    border:var(--border); border-radius:999px; padding:6px 14px; background:white; }
+
+  .hero{ padding:32px 0 8px; }
   .kick{ font-family:'Space Mono',monospace; font-weight:700; font-size:11px; letter-spacing:.14em; text-transform:uppercase; color:var(--periwinkle); }
-  .intro{ font-size:17px; max-width:640px; margin:0 0 36px; }
-  .badge{ font-family:'Space Mono',monospace; font-weight:700; font-size:10px; letter-spacing:.1em; text-transform:uppercase;
-    border:var(--border-main); border-radius:var(--radius-pill); padding:5px 12px; display:inline-block; margin-bottom:14px; }
-  .badge-lime{ background:var(--lime); } .badge-blush{ background:var(--blush); }
-  .card{ background:white; border:var(--border-main); border-radius:var(--radius-card); box-shadow:5px 6px 0 var(--ink);
-    padding:32px; margin-bottom:48px; }
-  .card h2{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; margin:0 0 8px; }
-  .card p{ margin:0 0 20px; }
-  iframe.notion-form{ width:100%; min-height:780px; border:var(--border-main); border-radius:14px; background:var(--cream); }
-  footer{ padding:28px 0 40px; border-top:var(--border-main); margin-top:20px; }
+  .hero h1{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:38px; line-height:1.05; margin:10px 0 10px; }
+  .hero h1 .mark{ background:var(--lime); padding:0 6px; border-radius:6px; }
+  .hero p{ margin:0; font-size:16px; max-width:540px; }
+
+  .progress{ margin:26px 0 18px; height:10px; border:var(--border); border-radius:999px; background:white; overflow:hidden; }
+  .progress span{ display:block; height:100%; width:0; background:var(--magenta); transition:width .35s ease; }
+
+  .card{ background:white; border:var(--border); border-radius:20px; box-shadow:5px 6px 0 var(--ink); padding:28px 26px 24px; margin-bottom:40px; }
+  .step{ display:none; animation:in .3s ease; }
+  .step.active{ display:block; }
+  @keyframes in{ from{ opacity:0; transform:translateY(8px);} to{ opacity:1; transform:none;} }
+  .step-num{ font-family:'Space Mono',monospace; font-weight:700; font-size:11px; letter-spacing:.12em; text-transform:uppercase; color:var(--cobalt); }
+  .step h2{ font-family:'Bricolage Grotesque',sans-serif; font-weight:800; font-size:26px; line-height:1.15; margin:8px 0 6px; }
+  .hint{ font-size:14px; opacity:.7; margin:0 0 18px; min-height:1em; }
+
+  .choices{ display:flex; flex-wrap:wrap; gap:10px; }
+  .choices.stack{ flex-direction:column; }
+  .choice{ font:inherit; font-size:15px; font-weight:600; text-align:left; cursor:pointer; color:var(--ink);
+    background:var(--cream); border:var(--border); border-radius:999px; padding:11px 18px;
+    transition:transform .12s ease, background .12s ease, box-shadow .12s ease; }
+  .choices.stack .choice{ border-radius:14px; padding:14px 18px; }
+  .choice:hover{ transform:translate(-1px,-1px); box-shadow:2px 3px 0 var(--ink); }
+  .choice[aria-pressed="true"]{ background:var(--lime); box-shadow:2px 3px 0 var(--ink); }
+  .choice[aria-pressed="true"]::before{ content:"✦ "; color:var(--magenta); }
+  .choice .sub{ display:block; font-weight:400; font-size:13px; opacity:.75; margin-top:2px; }
+
+  input[type=text], input[type=email], textarea{ width:100%; font:inherit; font-size:15px; color:var(--ink);
+    border:var(--border); border-radius:12px; padding:12px 14px; background:var(--cream); }
+  textarea{ min-height:96px; resize:vertical; }
+  label.field{ display:block; font-weight:600; font-size:14px; margin:16px 0 6px; }
+  label.field .opt{ font-weight:400; opacity:.6; }
+  .group{ font-family:'Space Mono',monospace; font-weight:700; font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--magenta); margin:18px 0 8px; }
+  .group:first-of-type{ margin-top:4px; }
+  .autre-wrap{ margin-top:12px; display:none; }
+  .autre-wrap.show{ display:block; }
+  .optin{ display:flex; gap:10px; align-items:flex-start; margin-top:16px; font-size:14px; cursor:pointer; }
+  .optin input{ width:20px; height:20px; margin:1px 0 0; accent-color:var(--magenta); flex:none; }
+  .hp{ position:absolute; left:-9999px; width:1px; height:1px; overflow:hidden; }
+
+  .nav{ display:flex; justify-content:space-between; align-items:center; margin-top:24px; gap:12px; }
+  .btn{ font-family:'Space Mono',monospace; font-weight:700; font-size:13px; letter-spacing:.04em; cursor:pointer;
+    border:var(--border); border-radius:999px; padding:12px 22px; background:var(--cobalt); color:white; box-shadow:3px 4px 0 var(--ink); }
+  .btn:hover{ transform:translate(-1px,-1px); box-shadow:4px 5px 0 var(--ink); }
+  .btn:disabled{ opacity:.5; cursor:wait; }
+  .btn.ghost{ background:transparent; color:var(--ink); box-shadow:none; border-color:transparent; padding-left:0; }
+  .btn.ghost:hover{ transform:none; text-decoration:underline; }
+  .error{ color:var(--magenta); font-weight:600; font-size:14px; margin-top:12px; display:none; }
+
+  .merci{ text-align:center; padding:12px 0; }
+  .merci .big{ font-family:'Gloria Hallelujah',cursive; font-size:30px; color:var(--magenta); margin:0 0 6px; }
+  .merci h2{ margin-top:0; }
+  .socials{ display:flex; flex-wrap:wrap; gap:10px; justify-content:center; margin-top:16px; }
+  .socials .btn{ display:inline-block; text-decoration:none; }
+  .socials .btn.alt{ background:var(--blush); color:var(--ink); }
+
+  footer{ border-top:var(--border); padding:22px 0 34px; }
   footer .kick{ color:var(--ink); opacity:.7; }
-  @media (max-width:640px){ h1{ font-size:32px; } .card{ padding:20px; } }
+
+  @media (max-width:560px){
+    .hero h1{ font-size:30px; }
+    .step h2{ font-size:22px; }
+    .card{ padding:22px 18px 20px; }
+  }
 </style>
 </head>
 <body>
 
 <header>
   <div class="wrap header-inner">
-    <span class="logo-fallback">Sista</span>
-    <a href="https://www.instagram.com/sista.tribe/" target="_blank" rel="noopener" class="insta-pill">@sista.tribe</a>
+    <a class="logo" href="/">
+      <img src="logo%20sista%20bleu-bleu%20rose%20fond%20transp.png" alt="Sista" onerror="this.parentElement.innerHTML='<span class=\'logo-fallback\'>Sista</span>'">
+    </a>
+    <a href="https://www.instagram.com/sista.tribe/" target="_blank" rel="noopener" class="pill-link">@sista.tribe</a>
   </div>
 </header>
 
-<div class="wrap">
-  <span class="kick">Ton avis compte</span>
-  <h1>Les 3 prochains rendez-vous SISTA se construisent avec toi</h1>
-  <p class="intro">Deux minutes, deux sondages — choisis celui (ou ceux) qui te concernent. Les dates et les activités des prochains mois se décident avec ce que tu nous dis ici.</p>
-
-  <section id="retours" class="card">
-    <span class="badge badge-lime">Tu étais déjà là</span>
-    <h2>T'étais au Paint &amp; Wine ou au petit-déj magnets ?</h2>
-    <p>Dis-nous comment c'était vécu — ça nous aide à garder ce qui marche.</p>
-    <iframe class="notion-form" src="REMPLACER_PAR_LE_LIEN_DU_FORMULAIRE_RETOURS" loading="lazy" title="Sondage retours événements SISTA"></iframe>
+<main class="wrap">
+  <section class="hero">
+    <span class="kick">Sondage · 2 minutes</span>
+    <h1>Les prochains rendez-vous SISTA, <span class="mark">c'est toi qui choisis</span></h1>
+    <p>Format, jour, atelier : on cale les trois prochains mois avec ce que tu nous dis ici. Que des clics, promis.</p>
   </section>
 
-  <section id="prochains" class="card">
-    <span class="badge badge-blush">Pour la suite</span>
-    <h2>Quel jour, quel moment, quelle activité ?</h2>
-    <p>Que tu sois déjà venue ou pas encore, c'est ici que ça se décide pour les 3 prochains rendez-vous.</p>
-    <iframe class="notion-form" src="REMPLACER_PAR_LE_LIEN_DU_FORMULAIRE_PROCHAINS" loading="lazy" title="Sondage prochains rendez-vous SISTA"></iframe>
-  </section>
-</div>
+  <div class="progress" aria-hidden="true"><span id="bar"></span></div>
+
+  <form class="card" id="sondage" novalidate>
+    <div class="hp" aria-hidden="true"><label>Site web <input type="text" name="website" tabindex="-1" autocomplete="off"></label></div>
+
+    <div class="step" data-key="Déjà venue" data-type="single">
+      <span class="step-num">Pour commencer</span>
+      <h2>Tu es déjà venue à un rendez-vous SISTA ?</h2>
+      <p class="hint"></p>
+      <div class="choices stack">
+        <button type="button" class="choice" data-value="Oui">Oui, j'étais là</button>
+        <button type="button" class="choice" data-value="Pas encore">Pas encore</button>
+      </div>
+    </div>
+
+    <div class="step" data-key="Événement(s) suivi(s)" data-type="multi" data-if-venue>
+      <span class="step-num">Ton souvenir SISTA</span>
+      <h2>C'était lequel ?</h2>
+      <p class="hint">Coche les deux si tu es venue aux deux.</p>
+      <div class="choices stack">
+        <button type="button" class="choice" data-value="Paint & Wine (22/10)">Apéro Paint &amp; Wine<span class="sub">jeudi 22 octobre, le soir</span></button>
+        <button type="button" class="choice" data-value="Petit-déj magnets (24/11)">Petit-déj magnets de Noël<span class="sub">mardi 24 novembre, le matin</span></button>
+      </div>
+    </div>
+
+    <div class="step" data-key="Ce qui a plu" data-type="multi" data-if-venue>
+      <span class="step-num">Ton souvenir SISTA</span>
+      <h2>Qu'est-ce qui t'a le plus plu ?</h2>
+      <p class="hint">Plusieurs choix possibles.</p>
+      <div class="choices">
+        <button type="button" class="choice" data-value="L'activité">L'activité</button>
+        <button type="button" class="choice" data-value="Les planches ou le petit-déj">Les planches ou le petit-déj</button>
+        <button type="button" class="choice" data-value="La déco">La déco</button>
+        <button type="button" class="choice" data-value="Les rencontres">Les rencontres</button>
+        <button type="button" class="choice" data-value="Le lieu">Le lieu</button>
+      </div>
+    </div>
+
+    <div class="step" data-key="Repartie avec" data-type="multi" data-if-venue>
+      <span class="step-num">Ton souvenir SISTA</span>
+      <h2>Tu es repartie avec…</h2>
+      <p class="hint">Plusieurs choix possibles.</p>
+      <div class="choices">
+        <button type="button" class="choice" data-value="Un contact pro">Un contact pro</button>
+        <button type="button" class="choice" data-value="Une idée pour mon activité">Une idée pour mon activité</button>
+        <button type="button" class="choice" data-value="Une nouvelle copine">Une nouvelle copine</button>
+        <button type="button" class="choice" data-value="Un vrai moment pour moi">Un vrai moment pour moi</button>
+        <button type="button" class="choice" data-value="Un peu déçue">Un peu déçue</button>
+      </div>
+    </div>
+
+    <div class="step" data-key="Reviendrait" data-type="single" data-if-venue>
+      <span class="step-num">Ton souvenir SISTA</span>
+      <h2>Tu reviendrais ?</h2>
+      <p class="hint"></p>
+      <div class="choices stack">
+        <button type="button" class="choice" data-value="Oui sûr">Oui, sûr</button>
+        <button type="button" class="choice" data-value="Peut-être">Peut-être</button>
+        <button type="button" class="choice" data-value="Non">Non</button>
+      </div>
+    </div>
+
+    <div class="step" data-key="_commentaire" data-type="text" data-if-venue>
+      <span class="step-num">Ton souvenir SISTA</span>
+      <h2 id="com-title">Un mot sur ton expérience ?</h2>
+      <p class="hint" id="com-hint">Ce que tu as aimé, ce qui t'a manqué, ce qu'on pourrait changer. Facultatif.</p>
+      <textarea id="commentaire" maxlength="2000" placeholder="Raconte-nous…"></textarea>
+    </div>
+
+    <div class="step" data-key="Formats" data-type="multi">
+      <span class="step-num">La suite</span>
+      <h2>Quelle formule te tente ?</h2>
+      <p class="hint">L'atelier créatif est toujours au cœur du rendez-vous. Ici, tu choisis le moment et ce qu'on partage autour. Plusieurs choix possibles.</p>
+      <div class="choices stack">
+        <button type="button" class="choice" data-value="Petit-déj créatif (matin)">Petit-déj créatif<span class="sub">le matin : atelier + viennoiseries, café</span></button>
+        <button type="button" class="choice" data-value="Lunch créatif (midi)">Lunch créatif<span class="sub">sur le temps de midi : atelier + un vrai lunch</span></button>
+        <button type="button" class="choice" data-value="Afterwork apéro boissons (soir)">Afterwork créatif<span class="sub">en fin de journée : atelier + un verre et de quoi grignoter</span></button>
+        <button type="button" class="choice" data-value="Afterwork apéro dînatoire (soir)">Afterwork créatif dînatoire<span class="sub">en soirée : atelier + planches copieuses, tu n'as plus besoin de dîner</span></button>
+        <button type="button" class="choice" data-value="SISTA Day au coworking">SISTA Day au coworking Bord de Meuse<span class="sub">on travaille ensemble sur la journée, avec un atelier</span></button>
+      </div>
+    </div>
+
+    <div class="step" data-key="Jours" data-type="multi">
+      <span class="step-num">La suite</span>
+      <h2>Quel(s) jour(s) t'arrange(nt) ?</h2>
+      <p class="hint">Plusieurs choix possibles.</p>
+      <div class="choices">
+        <button type="button" class="choice" data-value="Lundi">Lundi</button>
+        <button type="button" class="choice" data-value="Mardi">Mardi</button>
+        <button type="button" class="choice" data-value="Mercredi">Mercredi</button>
+        <button type="button" class="choice" data-value="Jeudi">Jeudi</button>
+        <button type="button" class="choice" data-value="Vendredi">Vendredi</button>
+        <button type="button" class="choice" data-value="Samedi">Samedi</button>
+        <button type="button" class="choice" data-value="Dimanche">Dimanche</button>
+      </div>
+    </div>
+
+    <div class="step" data-key="Activités" data-type="multi">
+      <span class="step-num">La suite</span>
+      <h2>Quelles activités te tentent ?</h2>
+      <p class="hint">Coche tout ce qui te donne envie.</p>
+      <p class="group">Art &amp; déco</p>
+      <div class="choices">
+          <button type="button" class="choice" data-value="Peinture sur toile">Peinture sur toile</button>
+          <button type="button" class="choice" data-value="Peinture sur bouteille ou verre">Peinture sur bouteille ou verre</button>
+          <button type="button" class="choice" data-value="Aquarelle">Aquarelle</button>
+          <button type="button" class="choice" data-value="Céramique">Céramique</button>
+          <button type="button" class="choice" data-value="Mosaïque">Mosaïque</button>
+          <button type="button" class="choice" data-value="Jaspage">Jaspage</button>
+          <button type="button" class="choice" data-value="Scrapbooking">Scrapbooking</button>
+          <button type="button" class="choice" data-value="Décorer son miroir">Décorer son miroir</button>
+          <button type="button" class="choice" data-value="Magnets et petits objets déco">Magnets et petits objets déco</button>
+      </div>
+      <p class="group">Fait main (DIY)</p>
+      <div class="choices">
+          <button type="button" class="choice" data-value="Bougies parfumées">Bougies parfumées</button>
+          <button type="button" class="choice" data-value="Cosmétiques maison">Cosmétiques maison</button>
+          <button type="button" class="choice" data-value="Perles et bijoux">Perles et bijoux</button>
+          <button type="button" class="choice" data-value="Montage floral">Montage floral</button>
+      </div>
+      <p class="group">Bouger, sortir</p>
+      <div class="choices">
+          <button type="button" class="choice" data-value="Boxe féminine">Boxe féminine</button>
+          <button type="button" class="choice" data-value="Rando pique-nique">Rando pique-nique</button>
+          <button type="button" class="choice" data-value="Autre">Autre idée</button>
+      </div>
+      <div class="autre-wrap" id="autre-wrap">
+        <label class="field" for="autre">Ton idée <span class="opt">(facultatif)</span></label>
+        <input type="text" id="autre" maxlength="300" placeholder="Ex. : linogravure, terrarium…">
+      </div>
+    </div>
+
+    <div class="step" data-key="Fréquence" data-type="single">
+      <span class="step-num">La suite</span>
+      <h2>Tu viendrais à quel rythme ?</h2>
+      <p class="hint"></p>
+      <div class="choices stack">
+        <button type="button" class="choice" data-value="Chaque mois">Chaque mois</button>
+        <button type="button" class="choice" data-value="Tous les 2 mois">Tous les deux mois</button>
+        <button type="button" class="choice" data-value="De temps en temps">De temps en temps, selon l'atelier</button>
+      </div>
+    </div>
+
+    <div class="step" data-key="Budget" data-type="single">
+      <span class="step-num">La suite</span>
+      <h2>Pour un chouette rendez-vous, tu mettrais…</h2>
+      <p class="hint">Avec une formatrice, du bon matériel et de quoi boire et manger. Pour situer : le petit-déj magnets était à 35 €, l'apéro Paint &amp; Wine à 50 €.</p>
+      <div class="choices stack">
+        <button type="button" class="choice" data-value="Jusqu'à 35 €">Jusqu'à 35 €</button>
+        <button type="button" class="choice" data-value="35 à 50 €">Entre 35 et 50 €</button>
+        <button type="button" class="choice" data-value="50 à 65 €">Entre 50 et 65 €</button>
+        <button type="button" class="choice" data-value="Plus de 65 € si ça vaut le coup">Plus de 65 €, si ça vaut vraiment le coup</button>
+      </div>
+    </div>
+
+    <div class="step" data-key="Échanges" data-type="single">
+      <span class="step-num">La suite</span>
+      <h2>Côté rencontres, tu préfères…</h2>
+      <p class="hint"></p>
+      <div class="choices stack">
+        <button type="button" class="choice" data-value="Spontanés">Que ça vienne tout seul, pendant l'atelier</button>
+        <button type="button" class="choice" data-value="Un peu guidés">Être un peu guidée<span class="sub">quelques questions pour lancer la conversation</span></button>
+        <button type="button" class="choice" data-value="Un mix">Un peu des deux</button>
+      </div>
+    </div>
+
+    <div class="step" data-key="_fin" data-type="final">
+      <span class="step-num">Dernière étape</span>
+      <h2>Un mot à ajouter ?</h2>
+      <p class="hint">Tout est facultatif. Pas encore inscrite à la newsletter ? Coche la case en bas : tu recevras les dates en premier.</p>
+      <label class="field" for="remarque">Une remarque, une envie <span class="opt">(facultatif)</span></label>
+      <textarea id="remarque" maxlength="2000" placeholder="Ce que tu aimerais vivre au prochain rendez-vous…"></textarea>
+      <label class="field" for="prenom">Prénom <span class="opt">(facultatif)</span></label>
+      <input type="text" id="prenom" maxlength="80" autocomplete="given-name">
+      <label class="field" for="email">Email <span class="opt">(facultatif)</span></label>
+      <input type="email" id="email" maxlength="200" autocomplete="email">
+      <label class="optin"><input type="checkbox" id="newsletter"> <span>Je veux recevoir la newsletter SISTA, pour connaître les dates et les ateliers en premier.</span></label>
+      <p class="error" id="optin-error">Pour la newsletter, il nous faut ton prénom et ton email.</p>
+      <p class="error" id="error">Oups, ta réponse n'est pas partie. Réessaie dans un instant.</p>
+    </div>
+
+    <div class="step" data-key="_merci" data-type="merci">
+      <div class="merci">
+        <p class="big">Merci ✦</p>
+        <h2>C'est noté.</h2>
+        <p>On annonce les prochaines dates très vite. Pour ne rien rater, rejoins-nous là où tu es :</p>
+        <div class="socials" id="socials"></div>
+      </div>
+    </div>
+
+    <div class="nav" id="nav">
+      <button type="button" class="btn ghost" id="prev">← Retour</button>
+      <button type="button" class="btn" id="next">Suivant →</button>
+    </div>
+  </form>
+</main>
 
 <footer>
-  <div class="wrap">
-    <span class="kick">SISTA · @sista.tribe · Liège · par Carole Polus</span>
-  </div>
+  <div class="wrap"><span class="kick">SISTA · Liège · par Carole Polus</span></div>
 </footer>
 
+<script>
+(function(){
+  var form = document.getElementById('sondage');
+  var steps = Array.prototype.slice.call(form.querySelectorAll('.step'));
+  var bar = document.getElementById('bar');
+  var prev = document.getElementById('prev');
+  var next = document.getElementById('next');
+  var nav = document.getElementById('nav');
+  var errorEl = document.getElementById('error');
+  // Liens affichés à la fin. Laisse vide ('') pour masquer un bouton.
+  var LINKS = {
+    'Instagram': 'https://www.instagram.com/sista.tribe/',
+    'LinkedIn':  'https://www.linkedin.com/company/sista-tribe/',
+    'Facebook':  'https://www.facebook.com/profile.php?id=61595803834999',
+    'WhatsApp':  ''
+  };
+  var answers = {};
+  var current = 0;
+  var trail = [];
+
+  // Pré-remplissage depuis un lien (newsletter, stories…)
+  // ex. sondage.html?format=soir&source=newsletter
+  var params = new URLSearchParams(location.search);
+  var MAP = {
+    venue:    { key:'Déjà venue', multi:false, v:{ oui:'Oui', non:'Pas encore' } },
+    format:   { key:'Formats', multi:true, v:{ matin:'Petit-déj créatif (matin)', midi:'Lunch créatif (midi)', soir:'Afterwork apéro boissons (soir)', dinatoire:'Afterwork apéro dînatoire (soir)', day:'SISTA Day au coworking' } },
+    jour:     { key:'Jours', multi:true, v:{ lundi:'Lundi', mardi:'Mardi', mercredi:'Mercredi', jeudi:'Jeudi', vendredi:'Vendredi', samedi:'Samedi', dimanche:'Dimanche' } },
+    activite: { key:'Activités', multi:true, v:{ peinture:'Peinture sur toile', bouteille:'Peinture sur bouteille ou verre', aquarelle:'Aquarelle', ceramique:'Céramique', mosaique:'Mosaïque', jaspage:'Jaspage', scrapbooking:'Scrapbooking', miroir:'Décorer son miroir', magnets:'Magnets et petits objets déco', bougies:'Bougies parfumées', cosmetiques:'Cosmétiques maison', perles:'Perles et bijoux', floral:'Montage floral', boxe:'Boxe féminine', rando:'Rando pique-nique' } }
+  };
+  Object.keys(MAP).forEach(function(p){
+    var raw = params.get(p); if(!raw) return;
+    var m = MAP[p];
+    raw.split(',').forEach(function(k){
+      var val = m.v[k.trim().toLowerCase()]; if(!val) return;
+      if(m.multi){ answers[m.key] = answers[m.key] || []; if(answers[m.key].indexOf(val) < 0) answers[m.key].push(val); }
+      else answers[m.key] = val;
+    });
+  });
+  var SOURCES = { newsletter:'Newsletter', instagram:'Instagram', insta:'Instagram', ig:'Instagram', linkedin:'LinkedIn', facebook:'Facebook', fb:'Facebook' };
+  var src = (params.get('source') || params.get('utm_source') || '').toLowerCase();
+  answers['Source'] = SOURCES[src] || 'Direct';
+
+  function applySelections(){
+    steps.forEach(function(st){
+      var key = st.dataset.key;
+      st.querySelectorAll('.choice').forEach(function(b){
+        var a = answers[key];
+        var on = Array.isArray(a) ? a.indexOf(b.dataset.value) >= 0 : a === b.dataset.value;
+        b.setAttribute('aria-pressed', on ? 'true' : 'false');
+      });
+    });
+    var autre = (answers['Activités'] || []).indexOf('Autre') >= 0;
+    document.getElementById('autre-wrap').classList.toggle('show', autre);
+  }
+
+  function visible(i){
+    var st = steps[i];
+    if(!st) return false;
+    if(st.hasAttribute('data-if-venue')) return answers['Déjà venue'] === 'Oui';
+    return true;
+  }
+  function nextIndex(i){ do { i++; } while(i < steps.length && !visible(i)); return i; }
+
+  function show(i){
+    if(steps[i].dataset.key === '_commentaire'){
+      var non = answers['Reviendrait'] === 'Non';
+      document.getElementById('com-title').textContent = non ? "Qu'est-ce qui t'a manqué ?" : 'Un mot sur ton expérience ?';
+      document.getElementById('com-hint').textContent = non
+        ? "Dis-nous franchement ce qui n'a pas marché pour toi, ça nous aide à faire mieux. Facultatif."
+        : "Ce que tu as aimé, ce qui t'a manqué, ce qu'on pourrait changer. Facultatif.";
+    }
+    steps.forEach(function(s, k){ s.classList.toggle('active', k === i); });
+    current = i;
+    var type = steps[i].dataset.type;
+    prev.style.visibility = trail.length && type !== 'merci' ? 'visible' : 'hidden';
+    nav.style.display = type === 'merci' ? 'none' : 'flex';
+    next.style.visibility = type === 'single' ? 'hidden' : 'visible';
+    next.textContent = type === 'final' ? 'Envoyer ✦' : 'Suivant →';
+    var total = 0, done = 0;
+    steps.forEach(function(s, k){ if(s.dataset.type === 'merci' || !visible(k)) return; total++; if(k < i) done++; });
+    bar.style.width = (type === 'merci' ? 100 : Math.round(done / total * 100)) + '%';
+    if(trail.length) window.scrollTo({ top: Math.max(0, form.offsetTop - 90), behavior: 'smooth' });
+  }
+
+  function go(){ trail.push(current); show(nextIndex(current)); }
+
+  form.addEventListener('click', function(e){
+    var b = e.target.closest('.choice'); if(!b) return;
+    var st = b.closest('.step'), key = st.dataset.key, val = b.dataset.value;
+    if(st.dataset.type === 'single'){
+      answers[key] = val; applySelections();
+      setTimeout(go, 260);
+    } else {
+      var arr = answers[key] = answers[key] || [];
+      var idx = arr.indexOf(val);
+      if(idx >= 0) arr.splice(idx, 1); else arr.push(val);
+      applySelections();
+    }
+  });
+
+  prev.addEventListener('click', function(){ if(trail.length) show(trail.pop()); });
+  next.addEventListener('click', function(){
+    if(steps[current].dataset.type === 'final') return send();
+    go();
+  });
+
+  var socials = document.getElementById('socials');
+  Object.keys(LINKS).forEach(function(name, i){
+    if(!LINKS[name]) return;
+    var a = document.createElement('a');
+    a.className = 'btn' + (i ? ' alt' : ''); a.href = LINKS[name]; a.target = '_blank'; a.rel = 'noopener';
+    a.textContent = name === 'WhatsApp' ? 'Groupe WhatsApp' : name;
+    socials.appendChild(a);
+  });
+
+  function send(){
+    errorEl.style.display = 'none';
+    var optinErr = document.getElementById('optin-error');
+    optinErr.style.display = 'none';
+    var wantsNews = document.getElementById('newsletter').checked;
+    var prenom = document.getElementById('prenom').value.trim();
+    var mail = document.getElementById('email').value.trim();
+    if(wantsNews && (!prenom || mail.indexOf('@') < 1)){ optinErr.style.display = 'block'; return; }
+    next.disabled = true; next.textContent = 'Envoi…';
+    var payload = {};
+    Object.keys(answers).forEach(function(k){ payload[k] = answers[k]; });
+    if(payload['Déjà venue'] !== 'Oui'){
+      ['Événement(s) suivi(s)','Ce qui a plu','Repartie avec','Reviendrait'].forEach(function(k){ delete payload[k]; });
+    } else {
+      payload.commentaire = document.getElementById('commentaire').value;
+    }
+    payload.autreActivite = document.getElementById('autre').value;
+    payload.remarque = document.getElementById('remarque').value;
+    payload.prenom = document.getElementById('prenom').value;
+    payload.email = document.getElementById('email').value;
+    payload.website = form.querySelector('input[name=website]').value;
+    payload.newsletter = wantsNews;
+
+    fetch('/api/sondage', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify(payload) })
+      .then(function(r){ if(!r.ok) throw new Error(r.status); return r.json(); })
+      .then(function(){
+        if(wantsNews){
+          fetch('/api/subscribe', { method:'POST', headers:{ 'Content-Type':'application/json' }, body: JSON.stringify({ email: mail, firstName: prenom }) }).catch(function(){});
+        }
+        trail = []; show(steps.length - 1);
+      })
+      .catch(function(){ errorEl.style.display = 'block'; next.disabled = false; next.textContent = 'Envoyer ✦'; });
+  }
+
+  applySelections();
+  show(0);
+})();
+</script>
 </body>
 </html>
