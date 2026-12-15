@@ -17,6 +17,7 @@ export const EVENTS = {
     amountTTC: 4235, // 35€ HTVA + 21% TVA = 42,35€ TTC (en centimes)
     brevoTemplate: 10, // « Ta place est réservée - Breakfast »
     brevoList: 13, // « Sista - Petit-déjeuner 24/11/26 »
+    closed: true, // event passé
   },
 };
 
